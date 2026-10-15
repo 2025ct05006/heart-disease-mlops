@@ -13,10 +13,12 @@ df = pd.read_csv("data/processed/heart_clean.csv")
 numeric = ["age", "trestbps", "chol", "thalach", "oldpeak"]
 categorical = ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
 
+
 def save(name):
     plt.tight_layout()
     plt.savefig(OUT / name, dpi=150)
     plt.close()
+
 
 # 1. Class balance
 ax = sns.countplot(x="target", data=df)
@@ -27,10 +29,12 @@ for p in ax.patches:
                 ha="center", va="bottom")
 save("01_class_balance.png")
 
+
 # 2. Histograms of numeric features
 df[numeric].hist(bins=20, figsize=(12, 7), edgecolor="black")
 plt.suptitle("Distributions of numeric features")
 save("02_histograms.png")
+
 
 # 3. Correlation heatmap
 plt.figure(figsize=(10, 8))
