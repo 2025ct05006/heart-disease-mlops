@@ -13,7 +13,7 @@ def _frame():
 
 def test_binarize_target_maps_1_to_4_to_disease():
     out = data_prep.binarize_target(_frame())
-    assert out["target"].tolist() == [0, 1, 1, 0]  # intentionally wrong
+    assert out["target"].tolist() == [0, 1, 1, 1]
 
 
 def test_binarize_target_does_not_mutate_input():
