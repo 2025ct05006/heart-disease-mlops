@@ -1,4 +1,4 @@
-artifact_path: file:C:/Users/nitik/heart-disease-mlops/mlruns/1/models/m-0c36b34b950d4adeb9a639ae9fe609c0/artifacts
+artifact_path: file:C:/Users/nitik/heart-disease-mlops/mlruns/1/models/m-caf66e95b99d49ef81b28241e147411e/artifacts
 flavors:
   python_function:
     env:
@@ -17,11 +17,11 @@ flavors:
     - sklearn.tree._tree.Tree
 is_signature_from_type_hint: false
 mlflow_version: 3.17.1
-model_id: m-0c36b34b950d4adeb9a639ae9fe609c0
-model_size_bytes: 126828
-model_uuid: m-0c36b34b950d4adeb9a639ae9fe609c0
+model_id: m-caf66e95b99d49ef81b28241e147411e
+model_size_bytes: 126836
+model_uuid: m-caf66e95b99d49ef81b28241e147411e
 prompts: null
-run_id: 756c19c3fed24610b5615e00f2f04db7
+run_id: 79928409584d45c7991a187296885494
 signature:
   inputs: '[{"type": "long", "name": "age", "required": true}, {"type": "long", "name":
     "sex", "required": true}, {"type": "long", "name": "cp", "required": true}, {"type":
@@ -35,4 +35,4 @@ signature:
   outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
   params: null
 type_hint_from_example: false
-utc_time_created: '2026-10-14 12:44:55.940431'
+utc_time_created: '2026-10-15 07:33:14.966734'

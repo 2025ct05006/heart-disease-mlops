@@ -102,7 +102,12 @@ def main():
                   f"test_auc={test_m['test_roc_auc']:.3f} "
                   f"test_recall={test_m['test_recall']:.3f}")
 
-    best = max(results, key=lambda n: results[n]["cv_roc_auc"])
+    # Selection rule: highest CV ROC-AUC, but prefer the simpler model if
+    # within TOL, since the difference is inside fold-to-fold noise.
+    TOL = 0.008
+    simplicity = ["logreg_tuned", "logreg_baseline", "rf_baseline", "rf_tuned"]
+    top = max(r["cv_roc_auc"] for r in results.values())
+    best = next(n for n in simplicity if results[n]["cv_roc_auc"] >= top - TOL)
     pathlib.Path("models").mkdir(exist_ok=True)
     joblib.dump(results[best]["pipe"], "models/final_model.joblib")
     summary = {k: float(v) for k, v in results[best].items() if k != "pipe"}
