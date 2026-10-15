@@ -15,6 +15,16 @@
 - Duplicates: TODO
 - Outliers: TODO
 
+## 14 Oct: Modelling (Tasks 2-3)
+- 80/20 stratified split (seed 42); 5-fold stratified CV on train; GridSearchCV on ROC-AUC
+- Pipeline: StandardScaler (numeric + ca), OneHot (cp, restecg, slope, thal), passthrough (sex, fbs, exang)
+- CV ROC-AUC: logreg_baseline 0.891, logreg_tuned 0.896, rf_baseline 0.888, rf_tuned 0.903 (std ~0.06)
+- Differences are within noise. Selected logreg_tuned: wins CV acc/precision/recall,
+  simpler, faster, interpretable. Original rule (max CV AUC) refined to
+  "prefer simpler within 0.01" after seeing CV results; test set not used to choose
+- Test (n=60): acc 0.867, precision 0.885, recall 0.821, AUC 0.951 (noisy, 3-patient gap vs RF)
+- Limitation: recall 0.82 means ~1 in 5 diseased patients missed; threshold could be lowered
+
 ## Results log (fill as we go)
 - CV scores: TODO
 - Best model + params: TODO

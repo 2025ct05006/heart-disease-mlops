@@ -1,0 +1,16 @@
+{
+  "cv_accuracy": 0.8184397163120567,
+  "cv_precision": 0.8374686716791981,
+  "cv_recall": 0.7692640692640692,
+  "cv_roc_auc": 0.9034205794205794,
+  "cv_accuracy_std": 0.06963064168348919,
+  "cv_precision_std": 0.10154972813479476,
+  "cv_recall_std": 0.10445018200190045,
+  "cv_roc_auc_std": 0.06369232154381639,
+  "test_accuracy": 0.8166666666666667,
+  "test_precision": 0.84,
+  "test_recall": 0.75,
+  "test_f1": 0.7924528301886793,
+  "test_roc_auc": 0.9386160714285714,
+  "selected_model": "rf_tuned"
+}
