@@ -35,6 +35,17 @@
 - Conclusion: pipeline correctly blocks bad code at lint, blocks bad logic at test,
   and only proceeds to train when both gates pass.
 
+## 16 Oct: Monitoring (Task 8) — replica-scoped metrics limitation
+- Each pod replica keeps its own in-memory Prometheus counters (prometheus_client
+  default behavior). With 2 replicas behind the LoadBalancer Service, a single
+  /metrics scrape only reflects whichever pod the load balancer routed to, not
+  combined traffic across replicas.
+- For clean, interpretable demo dashboards, scaled to 1 replica during Checkpoint D
+  only. Production fix would require either Prometheus's pod-based service discovery
+  (scrape each pod individually via Kubernetes SD) or a shared metrics backend
+  (e.g. push gateway) instead of in-process counters.
+- This is a known real-world pattern/limitation, not a bug in the implementation.
+
 ## Results log (fill as we go)
 - CV scores: TODO
 - Best model + params: TODO
