@@ -12,8 +12,9 @@
 - DECISION: drop them. Imputing would invent clinical test results; only 2%
   of data; class balance unchanged
 - Consequence: API requires ca and thal (422 if missing)
-- Duplicates: TODO
-- Outliers: TODO
+- Duplicates: 0 found (checked via df.duplicated().sum())
+- Outliers: chol max 564, trestbps max 200, oldpeak max 6.2 — plausible clinical
+  extremes, kept (not errors); scaling (LR) and tree-splits (RF) both handle them
 
 ## 14 Oct: Modelling (Tasks 2-3)
 - 80/20 stratified split (seed 42); 5-fold stratified CV on train; GridSearchCV on ROC-AUC
@@ -45,7 +46,19 @@
   (scrape each pod individually via Kubernetes SD) or a shared metrics backend
   (e.g. push gateway) instead of in-process counters.
 - This is a known real-world pattern/limitation, not a bug in the implementation.
+## 16 Oct: Checkpoints B-D complete
+- Dockerfile built (heart-disease-api:v1, 1.31GB disk/298MB content), verified
+  identical predictions locally and containerized
+- Kubernetes: Minikube cluster, Deployment (2 replicas, readiness/liveness probes
+  on /health, resource limits), LoadBalancer Service (NodePort pinned to 32321)
+- Survived a mid-session power cut: full environment recovery (Docker Desktop
+  restart, minikube delete+recreate, NodePort re-pinned) - documented as evidence
+  of operational resilience
+- Monitoring: Prometheus scraping /metrics (5s interval), Grafana dashboard
+  "Heart Disease API Monitoring" with request count + latency panels
+- Discovered and documented: per-replica metric isolation (each pod keeps its own
+  in-memory Prometheus counters; scaled to 1 replica for clean demo data)
+- Recorded ~2:40 pipeline demo video covering data/training/CI/CD/Docker/K8s
+  (Prometheus portion timed out during recording, covered instead by static
+  screenshots of targets page + Grafana dashboard)
 
-## Results log (fill as we go)
-- CV scores: TODO
-- Best model + params: TODO
