@@ -25,6 +25,16 @@
 - Test (n=60): acc 0.867, precision 0.885, recall 0.821, AUC 0.951 (noisy, 3-patient gap vs RF)
 - Limitation: recall 0.82 means ~1 in 5 diseased patients missed; threshold could be lowered
 
+## 15 Oct: CI/CD verification (Task 5) — complete
+- Run #3 (lint failure): flake8 E261 caught before any tests ran. Unit tests/Train
+  model both skipped (grey). Proves fail-fast at the cheapest possible stage.
+- Run #4 (test failure): lint passed, pytest caught the wrong assertion with a full
+  diff (index 3, 1 != 0), 1 failed / 5 passed reported, Train model skipped. Proves
+  the pipeline won't train/deploy a model on top of unverified code.
+- Run #5 (revert): all 10 steps green, full pipeline incl. training succeeded in 1m32s.
+- Conclusion: pipeline correctly blocks bad code at lint, blocks bad logic at test,
+  and only proceeds to train when both gates pass.
+
 ## Results log (fill as we go)
 - CV scores: TODO
 - Best model + params: TODO
